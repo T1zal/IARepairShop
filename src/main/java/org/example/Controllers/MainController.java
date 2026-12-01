@@ -4,7 +4,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
-import org.example.DataBase;
+import org.example.DataBase.DatabaseConnection;
 
 public class MainController {
     @FXML
@@ -45,7 +45,7 @@ public class MainController {
             return;
         }
 
-        boolean isRegistered = DataBase.Registration(email, password);
+        boolean isRegistered = DatabaseConnection.Registration(email, password);
         if (isRegistered) {
             statusLabel.setStyle("-fx-background-color: #e8f5e9; -fx-text-fill: #2e7d32; -fx-background-radius: 8px; -fx-padding: 10px 15px; -fx-font-size: 20px; -fx-font-weight: bold;");
             statusLabel.setText("Success");
@@ -59,7 +59,7 @@ public class MainController {
     private void Login(ActionEvent event) {
         String email = emaillog.getText().trim();
         String password = passwordlog.getText().trim();
-        boolean isValidUser = DataBase.checkUser(email, password);
+        boolean isValidUser = DatabaseConnection.checkUser(email, password);
 
         if (isValidUser) {
             System.out.println("Login successful!");
